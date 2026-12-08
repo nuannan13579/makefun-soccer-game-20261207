@@ -119,10 +119,15 @@ export class Renderer {
       ctx.beginPath();
       ctx.arc(gx + dir * 78, (PITCH.top + PITCH.bottom) / 2, 3.5, 0, Math.PI * 2);
       ctx.fill();
-      // Corner arcs.
-      for (const cy of [PITCH.top, PITCH.bottom]) {
+      // Corner arcs (quarter circles inside the pitch).
+      for (const [cx, cy, a0, a1] of [
+        [PITCH.left, PITCH.top, 0, Math.PI / 2],
+        [PITCH.right, PITCH.top, Math.PI / 2, Math.PI],
+        [PITCH.right, PITCH.bottom, Math.PI, (Math.PI * 3) / 2],
+        [PITCH.left, PITCH.bottom, (Math.PI * 3) / 2, Math.PI * 2],
+      ]) {
         ctx.beginPath();
-        ctx.arc(gx, cy, 12, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 12, a0, a1);
         ctx.stroke();
       }
     }

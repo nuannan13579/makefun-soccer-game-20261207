@@ -63,7 +63,13 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   if (!match.shotMode) match.update(dt, input);
-  else if (match.phase === 'goal') { match.goalAnim = Math.min(1, match.goalAnim + dt * 0.2); match.time += dt; }
+  else if (match.phase === 'goal') {
+    match.goalAnim = Math.min(1, match.goalAnim + dt * 0.2);
+    match.time += dt;
+    // Let the confetti burst spread for the camera instead of freezing at spawn.
+    match.updateParticles(dt * 1.5);
+    match.crowdEnergy = 1;
+  }
   else match.time += dt;
   renderer.draw(match, match.time / 1000 + performance.now() / 1000);
   input.endFrame();

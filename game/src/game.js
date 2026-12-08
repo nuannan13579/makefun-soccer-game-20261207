@@ -130,10 +130,8 @@ export class Match {
     this.crowdEnergy = this.score.home > this.score.away ? 0.8 : 0.25;
   }
 
-  update(dt, input) {
-    this.time += dt;
-    this.crowdEnergy = Math.max(0, this.crowdEnergy - dt * 0.25);
-    // Particles always animate, even on menus.
+  // Particles always animate, even on menus.
+  updateParticles(dt) {
     for (const pt of this.particles) {
       pt.x += pt.vx * dt;
       pt.y += pt.vy * dt;
@@ -141,6 +139,12 @@ export class Match {
       pt.life -= dt;
     }
     this.particles = this.particles.filter((pt) => pt.life > 0);
+  }
+
+  update(dt, input) {
+    this.time += dt;
+    this.crowdEnergy = Math.max(0, this.crowdEnergy - dt * 0.25);
+    this.updateParticles(dt);
 
     if (this.phase === 'title') { this._updateTitle(input); return; }
     if (this.phase === 'paused') {

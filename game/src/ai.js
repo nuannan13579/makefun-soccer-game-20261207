@@ -84,7 +84,8 @@ export function updateAiPlayer(player, match, dt) {
     const spot = formationSpot(player, ball, player.team.attacks);
     tx = spot.x; ty = spot.y;
     if (ball.lastTouch === player.team.key && player.role === 'FW' && Math.random() < react * dt * 2) {
-      tx = attackGoalX - (attackGoalX === PITCH.right ? 130 : -130) * 0 + (attackGoalX === PITCH.right ? -130 : 130);
+      // Make a run in behind: sprint toward the corner of the box on your side.
+      tx = attackGoalX + (attackGoalX === PITCH.right ? -130 : 130);
       ty = player.homeY < (PITCH.top + PITCH.bottom) / 2 ? PITCH.top + 120 : PITCH.bottom - 120;
     }
     // Mark the nearest opponent when the other side has the ball.
